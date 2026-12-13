@@ -1,0 +1,38 @@
+plugins {
+    id 'com.android.application'
+}
+android {
+    namespace 'com.zz.autoledger'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'com.zz.autoledger'
+        minSdk 26
+        targetSdk 35
+        versionCode 21
+        versionName '0.4.3'
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+tasks.register('testParser') {
+    group = 'verification'
+    description = 'Compile and run pure-JVM parser and transport classifier self-tests.'
+    doLast {
+        def outDir = layout.buildDirectory.dir('parser-test').get().asFile
+        outDir.mkdirs()
+        def srcDir = file('src/main/java')
+        def testFile = rootProject.file('tools/ParserSelfTest.java')
+        exec {
+            commandLine 'javac', '-encoding', 'UTF-8',
+                    '-d', outDir.absolutePath,
+                    '-sourcepath', srcDir.absolutePath,
+                    testFile.absolutePath
+        }
+        exec {
+            commandLine 'java', '-cp', outDir.absolutePath, 'ParserSelfTest'
+        }
+    }
+}

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">本地账本</string>
+    <string name="notification_service_label">本地账本 · 消费通知捕获</string>
+    <string name="action_notification">开启通知读取</string>
+    <string name="action_sms">开启短信权限</string>
+    <string name="action_add">手动补录</string>
+    <string name="action_export">导出 CSV</string>
+    <string name="action_refresh">刷新</string>
+    <string name="capture_toggle">采集通知样本 + 全量嗅探（仅存本机，不联网）</string>
+    <string name="status_ready">监听已开启 · 数据只存本机</string>
+</resources>
